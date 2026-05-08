@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #07091a;
+  width: 1280px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #dce4ff;
+  padding: 28px 28px 36px;
+}
+
+/* ─── HEADER ─── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 26px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(138,92,246,0.35);
+}
+.header-left h1 { font-size: 22px; font-weight: 800; color: #e8d5ff; letter-spacing: -0.3px; }
+.header-left p  { font-size: 12px; color: #6878a8; margin-top: 4px; }
+.header-badge {
+  background: linear-gradient(135deg, #a78bfa22, #6366f122);
+  border: 1px solid rgba(167,139,250,0.4);
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-size: 11px;
+  color: #a78bfa;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* ─── SECTION TITLES ─── */
+.section-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #c4b0f8;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.section-title::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 16px;
+  background: linear-gradient(180deg, #a78bfa, #22d3ee);
+  border-radius: 2px;
+}
+
+/* ─── STAT STRIP ─── */
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.stat-box {
+  background: linear-gradient(145deg, #131d3a, #0e1530);
+  border: 1px solid rgba(138,92,246,0.3);
+  border-radius: 10px;
+  padding: 13px 10px;
+  text-align: center;
+}
+.stat-num  { font-size: 22px; font-weight: 800; color: #a78bfa; }
+.stat-num.cyan  { color: #22d3ee; }
+.stat-num.green { color: #34d399; }
+.stat-num.amber { color: #fbbf24; }
+.stat-num.pink  { color: #f472b6; }
+.stat-num.red   { color: #f87171; }
+.stat-lbl  { font-size: 9.5px; color: #6878a8; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; font-weight: 600; }
+
+/* ─── GRID LAYOUTS ─── */
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+.grid-2-1 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; margin-bottom: 20px; }
+
+/* ─── CARDS ─── */
+.card {
+  background: linear-gradient(145deg, #111828, #0d1424);
+  border: 1px solid rgba(99,102,241,0.25);
+  border-radius: 12px;
+  padding: 18px;
+}
+.card-h { font-size: 11px; font-weight: 700; color: #a0aed8; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 14px; }
+
+/* ─── INSIGHT ITEMS ─── */
+.insight-item {
+  display: flex;
+  gap: 11px;
+  padding: 11px 14px;
+  background: rgba(255,255,255,0.025);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  border-left: 3px solid transparent;
+}
+.insight-item.purple { border-left-color: #a78bfa; }
+.insight-item.cyan   { border-left-color: #22d3ee; }
+.insight-item.green  { border-left-color: #34d399; }
+.insight-item.amber  { border-left-color: #fbbf24; }
+.insight-item.pink   { border-left-color: #f472b6; }
+.insight-item.red    { border-left-color: #f87171; }
+.insight-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.insight-body {}
+.insight-title { font-size: 12px; font-weight: 700; color: #ccd5f8; margin-bottom: 3px; }
+.insight-desc  { font-size: 11px; color: #7888b0; line-height: 1.55; }
+.insight-desc b { color: #b0bce0; }
+
+/* ─── SUGGESTION ITEMS ─── */
+.sugg-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 14px;
+  background: rgba(167,139,250,0.05);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  border: 1px solid rgba(167,139,250,0.15);
+}
+.sugg-num {
+  width: 26px; height: 26px; flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a78bfa, #6366f1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 800; color: white;
+}
+.sugg-body {}
+.sugg-title { font-size: 12px; font-weight: 700; color: #ccd5f8; margin-bottom: 3px; }
+.sugg-desc  { font-size: 11px; color: #7888b0; line-height: 1.55; }
+.sugg-desc b { color: #a78bfa; }
+
+/* ─── POWER BI PROCESS ─── */
+.pbi-step {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 12px;
+  align-items: flex-start;
+}
+.pbi-num {
+  width: 32px; height: 32px; flex-shrink: 0;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 800;
+}
+.pbi-num.s1 { background: rgba(167,139,250,0.2); color: #a78bfa; border: 1px solid rgba(167,139,250,0.4); }
+.pbi-num.s2 { background: rgba(96,165,250,0.2);  color: #60a5fa; border: 1px solid rgba(96,165,250,0.4);  }
+.pbi-num.s3 { background: rgba(34,211,238,0.2);  color: #22d3ee; border: 1px solid rgba(34,211,238,0.4);  }
+.pbi-num.s4 { background: rgba(52,211,153,0.2);  color: #34d399; border: 1px solid rgba(52,211,153,0.4);  }
+.pbi-num.s5 { background: rgba(251,191,36,0.2);  color: #fbbf24; border: 1px solid rgba(251,191,36,0.4);  }
+.pbi-num.s6 { background: rgba(244,114,182,0.2); color: #f472b6; border: 1px solid rgba(244,114,182,0.4); }
+.pbi-num.s7 { background: rgba(248,113,113,0.2); color: #f87171; border: 1px solid rgba(248,113,113,0.4); }
+.pbi-content {}
+.pbi-title { font-size: 12px; font-weight: 700; color: #ccd5f8; margin-bottom: 3px; }
+.pbi-desc  { font-size: 11px; color: #7080a8; line-height: 1.55; }
+.pbi-desc b { color: #b0bce0; }
+.pbi-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  margin-right: 5px;
+  margin-top: 5px;
+}
+.tag-p { background: rgba(167,139,250,0.15); color: #a78bfa; border: 1px solid rgba(167,139,250,0.3); }
+.tag-b { background: rgba(96,165,250,0.15);  color: #60a5fa; border: 1px solid rgba(96,165,250,0.3); }
+.tag-g { background: rgba(52,211,153,0.15);  color: #34d399; border: 1px solid rgba(52,211,153,0.3); }
+.tag-a { background: rgba(251,191,36,0.15);  color: #fbbf24; border: 1px solid rgba(251,191,36,0.3); }
+
+/* ─── HORIZONTAL BAR MINI ─── */
+.mini-bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+.mini-bar-label { font-size: 10px; color: #9090b8; width: 90px; text-align: right; flex-shrink: 0; }
+.mini-bar-track { flex: 1; height: 10px; background: rgba(255,255,255,0.05); border-radius: 5px; overflow: hidden; }
+.mini-bar-fill  { height: 100%; border-radius: 5px; }
+.mini-bar-val   { font-size: 10px; color: #8090b8; width: 38px; flex-shrink: 0; }
+
+/* ─── DIVIDER ─── */
+.divider { border: none; border-top: 1px solid rgba(99,102,241,0.2); margin: 4px 0 20px; }
+
+/* ─── FOOTER ─── */
+.footer {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(99,102,241,0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-left  { font-size: 10px; color: #445070; }
+.footer-right { font-size: 11px; color: #50608a; }
+.footer-right span { color: #a78bfa; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <h1>📊 Amazon Prime Video — Detailed Analysis Report</h1>
+    <p>Source: amazon_prime_titles.csv &nbsp;|&nbsp; 9,668 records &nbsp;|&nbsp; 12 columns &nbsp;|&nbsp; 1920–2021</p>
+  </div>
+  <div class="header-badge">DETAILED INSIGHTS + POWER BI GUIDE</div>
+</div>
+
+<!-- STAT STRIP -->
+<div class="stat-strip">
+  <div class="stat-box"><div class="stat-num">9,668</div><div class="stat-lbl">Total Titles</div></div>
+  <div class="stat-box"><div class="stat-num cyan">7,814</div><div class="stat-lbl">Movies (80.8%)</div></div>
+  <div class="stat-box"><div class="stat-num green">1,854</div><div class="stat-lbl">TV Shows (19.2%)</div></div>
+  <div class="stat-box"><div class="stat-num amber">91 min</div><div class="stat-lbl">Avg Movie Length</div></div>
+  <div class="stat-box"><div class="stat-num pink">72.4%</div><div class="stat-lbl">1-Season TV Shows</div></div>
+  <div class="stat-box"><div class="stat-num red">+49.9%</div><div class="stat-lbl">Growth 2020→2021</div></div>
+  <div class="stat-box"><div class="stat-num" style="color:#f472b6;">38.1%</div><div class="stat-lbl">Titles with Drama</div></div>
+</div>
+
+<!-- SECTION: CONTENT INSIGHTS -->
+<div class="section-title">Part 1 — Detailed Data Insights</div>
+
+<div class="grid-3">
+
+  <!-- Content Growth -->
+  <div class="card">
+    <div class="card-h">📈 Content Growth Insights</div>
+    <div class="insight-item purple">
+      <div class="insight-icon">🚀</div>
+      <div class="insight-body">
+        <div class="insight-title">Explosive 2021 Growth</div>
+        <div class="insight-desc">2021 alone had <b>1,442 titles</b> — nearly <b>50% more</b> than 2020 (962). This sharp spike suggests a major content acquisition push, likely in response to streaming wars with Netflix & Disney+.</div>
+      </div>
+    </div>
+    <div class="insight-item cyan">
+      <div class="insight-icon">📅</div>
+      <div class="insight-body">
+        <div class="insight-title">2010s Were the Boom Decade</div>
+        <div class="insight-desc">The 2010s contributed <b>4,383 titles</b> (45% of all content), growing from 186 titles in 2010 to 962 in 2020 — a <b>5× increase</b> in just one decade.</div>
+      </div>
+    </div>
+    <div class="insight-item green">
+      <div class="insight-icon">📊</div>
+      <div class="insight-body">
+        <div class="insight-title">Consistent Year-over-Year Growth</div>
+        <div class="insight-desc">From 2015 to 2021, content grew every single year: 378 → 521 → 562 → 623 → 929 → 962 → 1,442. A <b>281% rise</b> in just 6 years.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Genre Insights -->
+  <div class="card">
+    <div class="card-h">🎭 Genre Insights</div>
+    <div class="insight-item purple">
+      <div class="insight-icon">🎬</div>
+      <div class="insight-body">
+        <div class="insight-title">Drama is Overwhelmingly #1</div>
+        <div class="insight-desc"><b>38.1% of all titles</b> include Drama in their genre tag. It appears in 3,687 titles — nearly <b>1.75× more</b> than Comedy (2,099), the second-most common genre.</div>
+      </div>
+    </div>
+    <div class="insight-item amber">
+      <div class="insight-icon">👶</div>
+      <div class="insight-body">
+        <div class="insight-title">Kids Content is Strong</div>
+        <div class="insight-desc">Kids + Animation combined account for <b>1,632 titles</b>. This is a strategic investment — family content drives subscription retention and household adoption.</div>
+      </div>
+    </div>
+    <div class="insight-item cyan">
+      <div class="insight-icon">🔪</div>
+      <div class="insight-body">
+        <div class="insight-title">Genre Combo Trend</div>
+        <div class="insight-desc"><b>Drama + Suspense</b> (399) and <b>Comedy + Drama</b> (377) are top combos. Hybrid genre content is common, suggesting Prime targets broad audiences within single titles.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rating & Audience -->
+  <div class="card">
+    <div class="card-h">🔞 Rating & Audience Insights</div>
+    <div class="insight-item red">
+      <div class="insight-icon">⚠️</div>
+      <div class="insight-body">
+        <div class="insight-title">Mature Content Dominates</div>
+        <div class="insight-desc"><b>3,803 titles</b> (39.3%) are rated 16+, 18+, or R. Only <b>1,999 titles</b> (20.7%) are family-friendly (ALL/7+/G/PG). Prime leans heavily toward adult audiences.</div>
+      </div>
+    </div>
+    <div class="insight-item purple">
+      <div class="insight-icon">🏷️</div>
+      <div class="insight-body">
+        <div class="insight-title">13+ is the Sweet Spot</div>
+        <div class="insight-desc"><b>13+</b> is the single most common rating with 2,117 titles — the "teen and up" category serves as the widest audience net, balancing mature themes with accessibility.</div>
+      </div>
+    </div>
+    <div class="insight-item green">
+      <div class="insight-icon">🔢</div>
+      <div class="insight-body">
+        <div class="insight-title">Rating Data Gap</div>
+        <div class="insight-desc"><b>337 titles (3.5%)</b> are missing rating data. This limits parental control features and may reflect older or international content without standardized classification.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="grid-2">
+
+  <!-- Movie Duration + TV Seasons -->
+  <div class="card">
+    <div class="card-h">⏱️ Duration & Format Insights</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div>
+        <div style="font-size:10px;font-weight:700;color:#8090b8;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">Movie Duration Breakdown</div>
+        <div class="mini-bar-row">
+          <div class="mini-bar-label">1.5 – 2 hrs</div>
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:100%;background:linear-gradient(90deg,#a78bfa,#7c3aed);"></div></div>
+          <div class="mini-bar-val">2,940</div>
+        </div>
+        <div class="mini-bar-row">
+          <div class="mini-bar-label">1 – 1.5 hrs</div>
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:83%;background:linear-gradient(90deg,#60a5fa,#2563eb);"></div></div>
+          <div class="mini-bar-val">2,438</div>
+        </div>
+        <div class="mini-bar-row">
+          <div class="mini-bar-label">Under 1 hr</div>
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:46%;background:linear-gradient(90deg,#22d3ee,#0891b2);"></div></div>
+          <div class="mini-bar-val">1,339</div>
+        </div>
+        <div class="mini-bar-row">
+          <div class="mini-bar-label">2 – 3 hrs</div>
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:35%;background:linear-gradient(90deg,#34d399,#059669);"></div></div>
+          <div class="mini-bar-val">1,040</div>
+        </div>
+        <div class="mini-bar-row">
+          <div class="mini-bar-label">Over 3 hrs</div>
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:2%;background:linear-gradient(90deg,#fbbf24,#d97706);"></div></div>
+          <div class="mini-bar-val">47</div>
+        </div>
+        <div style="margin-top:10px;padding:8px;background:rgba(167,139,250,0.07);border-radius:6px;font-size:10px;color:#8090b8;line-height:1.5;">
+          ✅ <b style="color:#b0bce0;">Avg = 91 min.</b> 76% of movies are between 1–2 hrs — ideal for a single viewing session.
+        </div>
+      </div>
+      <div>
+        <div style="font-size:10px;font-weight:700;color:#8090b8;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">TV Show Seasons</div>
+        <div class="mini-bar-row">
+          <div class="mini-bar-label">1 Season</div>
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:100%;background:linear-gradient(90deg,#a78bfa,#7c3aed);"></div></div>
+          <div class="mini-bar-val">1,342</div>
+        </div>
+        <div class="mini-bar-row">
+          <div class="mini-bar-label">2 Seasons</div>
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:17%;background:linear-gradient(90deg,#60a5fa,#2563eb);"></div></div>
+          <div class="mini-bar-val">229</div>
+        </div>
+        <div class="mini-bar-row">
+          <div class="mini-bar-label">3 Seasons</div>
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:8%;background:linear-gradient(90deg,#22d3ee,#0891b2);"></div></div>
+          <div class="mini-bar-val">110</div>
+        </div>
+        <div class="mini-bar-row">
+          <div class="mini-bar-label">4 Seasons</div>
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:5%;background:linear-gradient(90deg,#34d399,#059669);"></div></div>
+          <div class="mini-bar-val">62</div>
+        </div>
+        <div class="mini-bar-row">
+          <div class="mini-bar-label">5+ Seasons</div>
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:4%;background:linear-gradient(90deg,#f472b6,#be185d);"></div></div>
+          <div class="mini-bar-val">111</div>
+        </div>
+        <div style="margin-top:10px;padding:8px;background:rgba(34,211,238,0.07);border-radius:6px;font-size:10px;color:#8090b8;line-height:1.5;">
+          ⚠️ <b style="color:#b0bce0;">72.4% are 1-season shows.</b> High cancellation or limited-run model. Only 111 shows reached 5+ seasons.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data Quality + Geography -->
+  <div class="card">
+    <div class="card-h">🌍 Geography & Data Quality</div>
+    <div style="font-size:10px;font-weight:700;color:#8090b8;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;">Top Content-Producing Countries</div>
+    <div class="mini-bar-row">
+      <div class="mini-bar-label">United States</div>
+      <div class="mini-bar-track"><div class="mini-bar-fill" style="width:100%;background:linear-gradient(90deg,#a78bfa,#7c3aed);"></div></div>
+      <div class="mini-bar-val">253</div>
+    </div>
+    <div class="mini-bar-row">
+      <div class="mini-bar-label">India</div>
+      <div class="mini-bar-track"><div class="mini-bar-fill" style="width:91%;background:linear-gradient(90deg,#60a5fa,#2563eb);"></div></div>
+      <div class="mini-bar-val">229</div>
+    </div>
+    <div class="mini-bar-row">
+      <div class="mini-bar-label">United Kingdom</div>
+      <div class="mini-bar-track"><div class="mini-bar-fill" style="width:11%;background:linear-gradient(90deg,#22d3ee,#0891b2);"></div></div>
+      <div class="mini-bar-val">28</div>
+    </div>
+    <div class="mini-bar-row">
+      <div class="mini-bar-label">Canada</div>
+      <div class="mini-bar-track"><div class="mini-bar-fill" style="width:6%;background:linear-gradient(90deg,#34d399,#059669);"></div></div>
+      <div class="mini-bar-val">16</div>
+    </div>
+    <div style="margin-top:12px;padding:9px 12px;background:rgba(248,113,113,0.07);border-radius:8px;border-left:3px solid #f87171;">
+      <div style="font-size:11px;font-weight:700;color:#f87171;margin-bottom:5px;">⚠️ Critical Data Quality Issues</div>
+      <div style="font-size:10px;color:#8090b8;line-height:1.7;">
+        • <b style="color:#c0c8e8;">Country field:</b> 8,996 of 9,668 rows missing (<b style="color:#f87171;">93% blank!</b>)<br>
+        • <b style="color:#c0c8e8;">Director field:</b> 2,083 missing (<b style="color:#fbbf24;">21.5% blank</b>)<br>
+        • <b style="color:#c0c8e8;">Cast field:</b> 1,233 missing (12.8%)<br>
+        • <b style="color:#c0c8e8;">Date Added:</b> 9,513 missing (98.4% — nearly useless)<br>
+        • <b style="color:#c0c8e8;">Rating:</b> 337 missing (3.5%)<br>
+        <span style="color:#6878a8;font-size:10px;">→ Country and Date Added should be enriched via TMDB/IMDb API for better analysis.</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- SECTION: SUGGESTIONS -->
+<hr class="divider">
+<div class="section-title">Part 2 — Strategic Suggestions & Recommendations</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-h">💡 Content Strategy Suggestions</div>
+    <div class="sugg-item">
+      <div class="sugg-num">1</div>
+      <div class="sugg-body">
+        <div class="sugg-title">Invest More in Long-Running TV Series</div>
+        <div class="sugg-desc">72.4% of TV shows have only 1 season. While movies are dominant, <b>multi-season original series</b> (like Netflix's Stranger Things) drive long-term subscriber retention. Prime should commission more serialised dramas and comedies.</div>
+      </div>
+    </div>
+    <div class="sugg-item">
+      <div class="sugg-num">2</div>
+      <div class="sugg-body">
+        <div class="sugg-title">Expand Family & Kids Content</div>
+        <div class="sugg-desc">Only 20.7% of content is family-rated (ALL/7+/G/PG). <b>Kids and Animation</b> already show strong numbers (1,632 titles). Expanding this category increases household subscriptions and reduces churn among families.</div>
+      </div>
+    </div>
+    <div class="sugg-item">
+      <div class="sugg-num">3</div>
+      <div class="sugg-body">
+        <div class="sugg-title">Diversify Geographic Content</div>
+        <div class="sugg-desc">93% of titles lack country data, but known data shows USA+India dominate with 84% share. Prime should actively acquire <b>Korean, Japanese, Spanish, and African content</b> — global originals are the fastest-growing category across all streamers.</div>
+      </div>
+    </div>
+    <div class="sugg-item">
+      <div class="sugg-num">4</div>
+      <div class="sugg-body">
+        <div class="sugg-title">Fix the Drama Saturation Problem</div>
+        <div class="sugg-desc">38.1% of all content is tagged Drama. While popular, this risks <b>genre fatigue</b>. Audiences seeking variety in Sci-Fi, Documentary, or Thriller may not be well-served. Consider curating genre-balanced landing pages.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">🔧 Data & Platform Suggestions</div>
+    <div class="sugg-item">
+      <div class="sugg-num">5</div>
+      <div class="sugg-body">
+        <div class="sugg-title">Enrich Missing Country & Date Data</div>
+        <div class="sugg-desc">With <b>93% of country fields missing</b>, geographic analysis is severely limited. Integrate with <b>TMDB or IMDb APIs</b> to backfill country, language, and original release data. This unlocks regional performance tracking.</div>
+      </div>
+    </div>
+    <div class="sugg-item">
+      <div class="sugg-num">6</div>
+      <div class="sugg-body">
+        <div class="sugg-title">Track Viewer Ratings & Engagement</div>
+        <div class="sugg-desc">The dataset only has <b>content ratings (age classification)</b> — not viewer/critic ratings. Combining this data with <b>IMDb scores or internal watch-time metrics</b> would enable quality vs. quantity analysis and better content ROI measurement.</div>
+      </div>
+    </div>
+    <div class="sugg-item">
+      <div class="sugg-num">7</div>
+      <div class="sugg-body">
+        <div class="sugg-title">Build a Genre Recommendation Engine</div>
+        <div class="sugg-desc">The rich <b>listed_in</b> multi-genre field is underutilised. Analysing genre combos and co-occurrence patterns (e.g., Drama+Suspense is #1 combo) can power a <b>content-based recommendation system</b> without needing watch history.</div>
+      </div>
+    </div>
+    <div class="sugg-item">
+      <div class="sugg-num">8</div>
+      <div class="sugg-body">
+        <div class="sugg-title">Standardise Rating Classification</div>
+        <div class="sugg-desc">The dataset contains mixed rating systems: US (R, PG-13, G), Amazon (13+, 16+, 18+), and international formats. <b>Normalising to one standard</b> improves parental controls, compliance reporting, and audience segmentation analysis.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION: POWER BI -->
+<hr class="divider">
+<div class="section-title">Part 3 — How This Would Be Done in Power BI</div>
+
+<div class="grid-2-1">
+
+  <div class="card">
+    <div class="card-h">🔷 Step-by-Step Power BI Process</div>
+
+    <div class="pbi-step">
+      <div class="pbi-num s1">1</div>
+      <div class="pbi-content">
+        <div class="pbi-title">Get Data — Import the CSV</div>
+        <div class="pbi-desc">Open Power BI Desktop → <b>Home → Get Data → Text/CSV</b>. Select <code>amazon_prime_titles.csv</code>. Power BI auto-detects column types. Preview the 9,668 rows and click <b>Load</b>. If you want to transform first, click <b>Transform Data</b> to open Power Query.</div>
+        <div><span class="pbi-tag tag-p">Power Query</span><span class="pbi-tag tag-b">CSV Import</span></div>
+      </div>
+    </div>
+
+    <div class="pbi-step">
+      <div class="pbi-num s2">2</div>
+      <div class="pbi-content">
+        <div class="pbi-title">Power Query — Clean & Transform Data</div>
+        <div class="pbi-desc">In Power Query Editor: <b>Remove nulls</b> from rating column (Replace null → "Unknown"). <b>Split the `listed_in` column</b> by delimiter "," into multiple rows to create a proper Genre table. <b>Extract numbers</b> from `duration` using "Extract → Text Before Delimiter". Create a <b>Year Added</b> column from `date_added` using Date.Year(). Remove duplicate show_ids.</div>
+        <div><span class="pbi-tag tag-p">Split Column</span><span class="pbi-tag tag-b">Replace Values</span><span class="pbi-tag tag-g">Date Functions</span></div>
+      </div>
+    </div>
+
+    <div class="pbi-step">
+      <div class="pbi-num s3">3</div>
+      <div class="pbi-content">
+        <div class="pbi-title">Data Modelling — Create a Star Schema</div>
+        <div class="pbi-desc">In Model View, create dimension tables: <b>DimGenre</b> (genre_id, genre_name from splitting listed_in), <b>DimCountry</b> (country_id, country_name), <b>DimRating</b> (rating_id, rating_label, audience_type). Keep <b>FactTitles</b> as the central fact table with foreign keys. Connect via relationships (1-to-many). This enables cross-filtering across all visuals.</div>
+        <div><span class="pbi-tag tag-p">Star Schema</span><span class="pbi-tag tag-b">Relationships</span><span class="pbi-tag tag-g">Fact Table</span></div>
+      </div>
+    </div>
+
+    <div class="pbi-step">
+      <div class="pbi-num s4">4</div>
+      <div class="pbi-content">
+        <div class="pbi-title">DAX Measures — Build KPIs</div>
+        <div class="pbi-desc">Write DAX measures: <code>Total Titles = COUNTROWS(FactTitles)</code>. <code>Movie % = DIVIDE([Total Movies],[Total Titles],0)</code>. <code>YoY Growth = DIVIDE([Current Year]-[Prior Year],[Prior Year])</code>. <code>Avg Duration = AVERAGE(FactTitles[duration_mins])</code>. Create a <b>Date Table</b> with CALENDARAUTO() and mark it as a Date Table for time intelligence functions like SAMEPERIODLASTYEAR().</div>
+        <div><span class="pbi-tag tag-a">DAX</span><span class="pbi-tag tag-p">KPI Measures</span><span class="pbi-tag tag-g">Time Intelligence</span></div>
+      </div>
+    </div>
+
+    <div class="pbi-step">
+      <div class="pbi-num s5">5</div>
+      <div class="pbi-content">
+        <div class="pbi-title">Build Visuals — Dashboard Design</div>
+        <div class="pbi-desc">Add visuals: <b>Card visuals</b> for KPIs (Total Titles, Movies %, Directors). <b>Area/Line Chart</b> for content by release year. <b>Donut Chart</b> for Movie vs TV ratio. <b>Bar Charts</b> for Genres and Ratings. <b>Filled Map</b> for country distribution (after enriching country data). <b>Matrix</b> for rating × type cross-tab. Use <b>Slicers</b> for Type (Movie/TV Show), Rating, and Year to make the dashboard interactive.</div>
+        <div><span class="pbi-tag tag-b">Visuals</span><span class="pbi-tag tag-p">Slicers</span><span class="pbi-tag tag-g">Filled Map</span></div>
+      </div>
+    </div>
+
+    <div class="pbi-step">
+      <div class="pbi-num s6">6</div>
+      <div class="pbi-content">
+        <div class="pbi-title">Formatting & Theming</div>
+        <div class="pbi-desc">Apply a consistent <b>dark theme</b> (View → Themes → Custom JSON theme). Set background to #0a0e1a, accent colours to purple/cyan. Format all charts: remove gridlines, use data labels, customise tooltips with rich descriptions. Add <b>bookmarks</b> for saved views (e.g., "Movies Only", "TV Shows Deep Dive"). Use <b>Drillthrough pages</b> — right-click a genre bar to drill to a genre-specific detail page.</div>
+        <div><span class="pbi-tag tag-a">Theming</span><span class="pbi-tag tag-p">Bookmarks</span><span class="pbi-tag tag-b">Drillthrough</span></div>
+      </div>
+    </div>
+
+    <div class="pbi-step">
+      <div class="pbi-num s7">7</div>
+      <div class="pbi-content">
+        <div class="pbi-title">Publish & Share</div>
+        <div class="pbi-desc">Click <b>Publish</b> → select your Power BI Workspace. In <b>powerbi.com</b>: set a <b>Scheduled Refresh</b> (if CSV updates). Share via workspace link or embed in SharePoint/Teams. Export as <b>PDF</b> for static reports. Enable <b>Row-Level Security (RLS)</b> if different teams should see only their content regions. Use <b>Power BI Mobile</b> app for on-the-go access.</div>
+        <div><span class="pbi-tag tag-g">Publish</span><span class="pbi-tag tag-a">Scheduled Refresh</span><span class="pbi-tag tag-p">RLS</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Power BI vs Python Comparison -->
+  <div style="display:flex;flex-direction:column;gap:14px;">
+    <div class="card">
+      <div class="card-h">⚡ Power BI Advantages for This Project</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;gap:8px;align-items:flex-start;font-size:11px;">
+          <span style="color:#34d399;font-size:14px;flex-shrink:0;">✔</span>
+          <span style="color:#a0b0d0;line-height:1.5;"><b style="color:#c0d0f0;">Interactive slicers</b> — click any bar/slice and all visuals filter instantly. No code needed.</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-start;font-size:11px;">
+          <span style="color:#34d399;font-size:14px;flex-shrink:0;">✔</span>
+          <span style="color:#a0b0d0;line-height:1.5;"><b style="color:#c0d0f0;">Drillthrough & drill-down</b> — click a genre → see individual titles. Click a year → see monthly breakdown.</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-start;font-size:11px;">
+          <span style="color:#34d399;font-size:14px;flex-shrink:0;">✔</span>
+          <span style="color:#a0b0d0;line-height:1.5;"><b style="color:#c0d0f0;">Q&A natural language</b> — type "show me top 10 directors by title count" and Power BI auto-generates the visual.</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-start;font-size:11px;">
+          <span style="color:#34d399;font-size:14px;flex-shrink:0;">✔</span>
+          <span style="color:#a0b0d0;line-height:1.5;"><b style="color:#c0d0f0;">Scheduled data refresh</b> — connect to live CSV/database. Dashboard auto-updates as data grows.</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-start;font-size:11px;">
+          <span style="color:#34d399;font-size:14px;flex-shrink:0;">✔</span>
+          <span style="color:#a0b0d0;line-height:1.5;"><b style="color:#c0d0f0;">No coding required</b> — drag-and-drop interface. DAX is simpler than Python for business users.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">📋 Key DAX Measures Cheat Sheet</div>
+      <div style="font-family:monospace;font-size:10px;line-height:2;color:#8090b8;">
+        <div style="color:#a78bfa;">Total Titles =</div>
+        <div style="color:#c0c8e8;padding-left:12px;margin-bottom:4px;">COUNTROWS(FactTitles)</div>
+        <div style="color:#22d3ee;">Movie % =</div>
+        <div style="color:#c0c8e8;padding-left:12px;margin-bottom:4px;">DIVIDE([Total Movies],[Total Titles],0)</div>
+        <div style="color:#34d399;">YoY Growth % =</div>
+        <div style="color:#c0c8e8;padding-left:12px;margin-bottom:4px;">DIVIDE([CY Titles]-[PY Titles],[PY Titles])</div>
+        <div style="color:#fbbf24;">Avg Movie Mins =</div>
+        <div style="color:#c0c8e8;padding-left:12px;margin-bottom:4px;">AVERAGEX(FILTER(Facts,[type]="Movie"),[mins])</div>
+        <div style="color:#f472b6;">1-Season Shows % =</div>
+        <div style="color:#c0c8e8;padding-left:12px;">DIVIDE(COUNTROWS(FILTER(Facts,[seasons]=1)),COUNTROWS(FILTER(Facts,[type]="TV Show")))</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">🆚 Python (This Report) vs Power BI</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:10px;">
+        <div style="padding:8px;background:rgba(167,139,250,0.07);border-radius:6px;border-top:2px solid #a78bfa;">
+          <div style="font-weight:700;color:#a78bfa;margin-bottom:6px;">Python/Claude ✓</div>
+          <div style="color:#8090b8;line-height:1.7;">• Full code control<br>• Custom SVG charts<br>• Any analysis logic<br>• Static image export<br>• Free & reproducible</div>
+        </div>
+        <div style="padding:8px;background:rgba(34,211,238,0.07);border-radius:6px;border-top:2px solid #22d3ee;">
+          <div style="font-weight:700;color:#22d3ee;margin-bottom:6px;">Power BI ✓</div>
+          <div style="color:#8090b8;line-height:1.7;">• Interactive filters<br>• Drillthrough pages<br>• Live data refresh<br>• Share with teams<br>• No coding needed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-left">Amazon Prime Video Dataset Analysis &nbsp;|&nbsp; 9,668 titles &nbsp;|&nbsp; 1920–2021 &nbsp;|&nbsp; Source: amazon_prime_titles.csv</div>
+  <div class="footer-right">Prepared by : <span>Reshma Nalage</span></div>
+</div>
+
+</body>
+</html>
